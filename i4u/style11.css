@@ -1,0 +1,75 @@
+body {
+  background-color: #4f36db;  
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  background-image: url('images/15/Game1.png');
+  background-size: 100% 100%; 
+  background-repeat: no-repeat;
+  background-position: center;
+  aspect-ratio: 16 / 9; 
+  width: 100vw;
+  max-height: 100vh;
+  max-width: calc(100vh * (16 / 9)); 
+}
+
+.sidebar-links {
+  position: absolute;
+  top: 0;
+  left: 7%;
+  width: 100%;
+  height: 100%;
+  z-index: 10; 
+  pointer-events: none; 
+}
+
+.invisible-link {
+  position: absolute; 
+  pointer-events: auto;  
+  cursor: pointer;
+  display: block;
+  transition: transform 0.1s;
+ 
+}
+
+#link-top {
+  width: 10%;
+  height: 18%;
+  top: 27%;    
+  border-radius: 50%;
+}
+
+#link-mid {
+  width: 10%;
+  height: 18%;
+  top: 47.5%; 
+  border-radius: 50%; 
+}
+
+#link-low {
+  width: 10%;
+  height: 18%;
+  bottom: 13%; 
+  border-radius: 50%;
+}
+
+#link-exit {
+  width: 3%;
+  height: 6%;
+  top: 0%;  
+  right:1%;  
+}
+
+#link-redirect {
+  width: 16%;
+  height: 15%;
+  top: 7%;  
+  right:79.5%;  
+}

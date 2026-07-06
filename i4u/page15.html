@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>...</title>
+    <link rel="stylesheet" href="style9.css">
+</head>
+<body>
+
+    <img src="videos/JANI1.PNG" id="clickableImage">
+
+    <input type="text" id="hiddenInput" autocomplete="off">
+
+    <div class="input-container" id="promptWrapper"></div>
+
+    <script>
+        const image = document.getElementById('clickableImage');
+        const hiddenInput = document.getElementById('hiddenInput');
+        const promptWrapper = document.getElementById('promptWrapper');
+        
+        const targetPhrase = "who even are you?";
+        let interactionActivated = false;
+
+        function setupJeopardyBoard() {
+            promptWrapper.innerHTML = ''; 
+            for (let i = 0; i < targetPhrase.length; i++) {
+                const line = document.createElement('div');
+                line.classList.add('blank-line');
+                
+                if (targetPhrase[i] === ' ') {
+                    line.classList.add('space-slot');
+                }
+                
+                promptWrapper.appendChild(line);
+            }
+        }
+
+        setupJeopardyBoard();
+
+        image.addEventListener('click', () => {
+            image.style.pointerEvents = 'none'; 
+            image.style.cursor = 'default';
+            promptWrapper.classList.add('visible'); 
+            hiddenInput.focus(); 
+            interactionActivated = true;
+        });
+
+        document.addEventListener('click', () => {
+            if (interactionActivated) {
+                hiddenInput.focus();
+            }
+        });
+
+        hiddenInput.addEventListener('input', (e) => {
+            let currentInput = e.target.value;
+
+            if (!targetPhrase.toLowerCase().startsWith(currentInput.toLowerCase())) {
+                e.target.value = currentInput.slice(0, -1);
+                currentInput = e.target.value;
+            }
+
+            const slots = promptWrapper.querySelectorAll('.blank-line');
+            slots.forEach((slot, index) => {
+                if (index < currentInput.length) {
+                    slot.classList.add('active');
+                } else {
+                    slot.classList.remove('active');
+                }
+            });
+
+            if (currentInput.toLowerCase() === targetPhrase.toLowerCase()) {
+                setTimeout(() => {
+                    window.location.href = "page16.html";
+                }, 300);
+            }
+        });
+    </script>
+
+</body>
+</html>

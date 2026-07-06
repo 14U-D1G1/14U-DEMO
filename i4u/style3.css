@@ -1,0 +1,53 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #3e55bd; 
+  overflow: hidden; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  position: relative; 
+  width: 100vw;
+  height: 56.25vw; 
+  max-height: 100vh;
+  max-width: 177.78vh; 
+  background-image: url('images/2_4BACKGROUND.png'); 
+  background-size: contain; 
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: block; 
+}
+
+video {
+  width: 60%; 
+  height: auto;
+  display: block;
+  outline: none; 
+  margin-top: 4%;
+  margin-left:8%;
+}
+
+/* --- BOTTOM BUTTONS --- */
+
+.button-group {
+  position: absolute;
+  height: auto;
+  display: flex;
+  left: 14%;         
+  top: 78%;         
+  z-index: 5;
+}
+
+.button-group img {
+  width: 37%;      
+  height: auto;     
+}
+
+
+.button-group a + a {
+  margin-left: -40%; 
+}

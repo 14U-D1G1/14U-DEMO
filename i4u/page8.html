@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Sequence</title>
+    <link rel="stylesheet" href="style4.css">
+</head>
+<body>
+  <div id="glitch-overlay"></div>
+
+  <div class="container" id="bg-container">
+    <video id="my-video" autoplay>
+        <source src="videos/4-6.webm" type="video/webm">
+    </video>
+  </div> 
+
+<a href="buffer.html" style="position: absolute; top: 20px; left: 20px; width: 50px; height: 50px; background-color: rgba(78, 78, 179, 0.685); z-index: 10;"></a>
+
+
+  <script>
+    const images = [
+      "images/11/1.png", "images/11/2.png", "images/11/3.png", "images/11/4.png", "images/11/5.png",
+      "images/11/6.png", "images/11/7.png", "images/11/8.png", "images/11/9.png", "images/11/10.png",
+      "images/11/11.png", "images/11/12.png", "images/11/13.png", "images/11/14.png", "images/11/15.png",
+      "images/11/16.png", "images/11/17.png"
+    ];
+
+    const container = document.getElementById('bg-container');
+    const video = document.getElementById('my-video'); 
+    
+    let currentIndex = 0;          
+    let nextDelay = 3500; 
+
+    const startR = 62, startG = 85, startB = 189;
+
+    function triggerRedirect() {
+      document.body.classList.add('terminal-glitch');
+      setTimeout(() => {
+        window.location.href = "buffer.html";
+      }, 400);
+    }
+
+    function changeBackgroundSequential() {
+      container.style.backgroundImage = `url('${images[currentIndex]}')`;
+
+      const progress = currentIndex / (images.length - 1);
+      
+      const currentR = Math.round(startR * (1 - progress));
+      const currentG = Math.round(startG * (1 - progress));
+      const currentB = Math.round(startB * (1 - progress));
+      
+      document.body.style.backgroundColor = `rgb(${currentR}, ${currentG}, ${currentB})`;
+
+      if (currentIndex === images.length - 1) {
+        console.log("Sequence finished. Waiting for video to end...");
+        
+        if (video.ended) {
+          triggerRedirect();
+        } else {
+          video.addEventListener('ended', () => {
+            triggerRedirect();
+          });
+        }
+        return; 
+      }
+      
+      currentIndex++;
+      
+      
+      if (currentIndex < 3) {
+        nextDelay = 3500;        
+      } else if (currentIndex < 6) {
+        nextDelay = 2000;        
+      } else if (currentIndex < 10) {
+        nextDelay = 1000;        
+      } else if (currentIndex < 13) {
+        nextDelay = 500;        
+      } else {
+        
+        nextDelay = Math.max(150, Math.round(nextDelay * 0.75)); 
+      }
+
+      setTimeout(changeBackgroundSequential, nextDelay);
+    }
+
+    changeBackgroundSequential();
+  </script>
+</body>
+</html>

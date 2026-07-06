@@ -1,0 +1,207 @@
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #3e55bd; 
+  overflow: hidden; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+.container {
+  position: relative; 
+  width: 100vw;
+  height: 56.25vw;     
+  max-height: 100vh;
+  max-width: 177.78vh; 
+  background-image: url('images/1_4BACKGROUND.png'); 
+  background-size: cover; 
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;    
+}
+
+.container.glitch-effect {
+    animation: glitch 1.2s steps(1) forwards;
+}
+
+@keyframes glitch {
+    0% {
+        background-image: url('images/1_4BACKGROUND.png');
+        transform: translate(2px, -2px);
+        clip-path: inset(10% 0 30% 0);
+    }
+    5% {
+        transform: translate(-3px, 3px);
+        clip-path: inset(40% 0 15% 0);
+    }
+    10% {
+        transform: translate(0, 0);
+        clip-path: none;
+    }
+    15% {
+        background-image: url('images/2_4BACKGROUND.png');
+        transform: translate(-5px, -5px);
+        filter: hue-rotate(90deg) saturate(2);
+    }
+    20% {
+        background-image: url('images/1_4BACKGROUND.png');
+        transform: translate(5px, 4px);
+        filter: none;
+        clip-path: inset(70% 0 5% 0);
+    }
+    30% {
+        transform: translate(-2px, -4px);
+        clip-path: inset(5% 0 80% 0);
+    }
+    40% {
+        background-image: url('images/2_4BACKGROUND.png');
+        transform: translate(4px, 2px);
+        clip-path: inset(25% 0 40% 0);
+    }
+    50% {
+        transform: translate(-4px, -2px);
+        clip-path: inset(50% 0 10% 0);
+        filter: invert(0.1);
+    }
+    65% {
+        transform: translate(3px, 5px);
+        clip-path: none;
+        filter: none;
+    }
+    75% {
+        transform: translate(-3px, -3px);
+        clip-path: inset(15% 0 55% 0);
+    }
+    85% {
+        transform: translate(2px, 2px);
+        clip-path: inset(60% 0 20% 0);
+    }
+    95% {
+        transform: translate(-1px, 1px);
+        clip-path: none;
+    }
+    100% {
+        background-image: url('images/2_4BACKGROUND.png');
+        transform: translate(0, 0);
+        clip-path: none;
+        filter: none;
+    }
+}
+
+.sidebar-links {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10; 
+    pointer-events: none; 
+}
+
+
+/* --- VIDEO SECTION --- */
+.video-wrapper {
+  position: relative;
+  width: 56.25%; 
+  height: auto;
+  cursor: pointer;
+  z-index: 1; 
+  display: flex;
+  justify-content: center;
+  margin-top: 5%; 
+  margin-right: 50px;
+}
+
+
+video {
+    width: 100%; 
+    height: auto;
+    display: block;
+    outline: none; 
+    top: 30%;
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 48%;
+    transform: translate(-50%, -50%); 
+    background: none; 
+    border: none;
+    outline: none;
+    padding: 0;
+    cursor: pointer;
+    width: 160px;
+    height: 160px;
+    z-index: 20; 
+    pointer-events: auto; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+a:hover {
+            transform: scale(1.05);
+        }
+        
+.play-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none; 
+}
+
+.video-wrapper.playing .play-button {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* --- STANDALONE LOCK ICON OVERLAY --- */
+.lock-icon {
+  position: absolute;            
+  top: 60%;                     
+  left: 10%;                    
+  transform: translate(-50%, -50%); 
+  width: 100%;                
+  height: auto;
+  z-index: 100;                 
+  pointer-events: none;         
+  cursor: default;              
+}
+
+/* --- BOTTOM BUTTONS --- */
+.button-group {
+  margin-top: -15px; 
+  width: 39.37%; 
+  max-width: 95%;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  position: relative; 
+  z-index: 5; 
+  margin-right: 50px;
+}
+
+.button-group a {
+    flex: 1; 
+    max-width: 250px;
+}
+
+.button-group a img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+}

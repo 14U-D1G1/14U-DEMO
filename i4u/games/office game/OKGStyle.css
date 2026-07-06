@@ -1,0 +1,173 @@
+/* ==========================================================================
+   GLOBAL VIEWPORT LOCK (1920x1080 Framework)
+   ========================================================================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   SCREEN 1: FIXED INSTRUCTIONS LAYOUT
+   ========================================================================== */
+#screen-instructions {
+    position: relative;
+    
+    /* Hard locked sandbox boundaries */
+    width: 1920px;
+    height: 1080px;
+    min-width: 1920px;
+    min-height: 1080px;
+    max-width: 1920px;
+    max-height: 1080px;
+    background-image: url('images/Background-1.PNG'); 
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.instruction-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#instructions-img {
+    width: 1400px; 
+    height: auto;
+    display: block; 
+}
+
+#start-btn {
+    background: none;      
+    border: none;      
+    padding: 0;           
+    cursor: pointer;      
+    transition: transform 0.1s ease; 
+    position: absolute;   
+    bottom: 12%;        
+    left: 77%;         
+    transform: translateX(-50%); 
+}
+
+#start-btn:hover { transform: translateX(-50%) scale(1.05); }
+#start-btn:active { transform: translateX(-50%) scale(0.95); }
+
+#start-btn img {
+    width: 125px;
+    height: auto;
+    display: block;        
+}
+
+/* ==========================================================================
+   SCREEN 2: FIXED GAMEPLAY LAYOUT
+   ========================================================================== */
+#office-stage {
+    position: relative;
+    width: 1920px;           
+    height: 1080px;           
+    min-width: 1920px;
+    min-height: 1080px;
+    max-width: 1920px;
+    max-height: 1080px;
+    background-image: url('images/Background-1.PNG'); 
+    background-size: 100% 100%; 
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;    
+}  
+
+#digi-area {
+    position: absolute;
+    top: 90px;              
+    right: 250px;           
+}
+
+#digi-img {
+    width: 1700px;          
+    height: auto;
+    display: block;
+}
+
+#couple-area {
+    position: absolute;
+    bottom: 5px;         
+    left: 100px;            
+}
+
+#couple-img {
+    width: 1900px;         
+    height: auto;
+    display: block;
+    cursor: pointer;        
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+
+#meter-area {
+    position: absolute;
+    top: 100px;
+    left: 1100px;
+    display: flex;
+    align-items: center
+}
+
+
+
+#meter-gif {
+    width: 80%;
+    height: 100%;
+}
+
+#screen-win, #screen-lose {
+    background: #000; 
+    flex-direction: column;
+}
+
+#win-img, #lose-img {
+    width: 1920px;  
+    height: 1080px;
+    object-fit: contain; 
+    display: block;
+}
+
+
+.restart-btn {
+    position: absolute;
+    cursor: pointer;
+    opacity: 0; 
+    z-index: 10; 
+    bottom: 25%; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 100px;
+    
+    
+}

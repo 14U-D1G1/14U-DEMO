@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #3e55bd; 
+  overflow: hidden; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  /* Keeps the JS color calculations transitioning smoothly */
+  transition: background-color 1s linear; 
+}
+
+.container {
+  position: relative; 
+  width: 100vw;
+  height: 56.25vw; 
+  max-height: 100vh;
+  max-width: 177.78vh; 
+  background-size: contain; 
+  background-repeat: no-repeat;
+  background-position: center center;
+  transition: none !important; 
+}
+
+video {
+  position: absolute;       
+  left: 50%;                
+  transform: translateX(-50%); 
+  width: 75%; 
+  height: auto;
+  display: block;
+  outline: none; 
+  top: 3%;                  
+}
+
+/* Fullscreen Climax Glitch Overlay Structure */
+#glitch-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  z-index: 9999;
+  pointer-events: none;
+  display: none;
+}
+
+/* --- FINAL REDIRECT CLIMAX ACTIVE STATES --- */
+
+/* Overrides the linear blue-to-black color phase with a high-speed flash loop */
+.terminal-glitch {
+  animation: body-color-flash 0.05s infinite !important;
+}
+
+.terminal-glitch #glitch-overlay {
+  display: block;
+  background: inherit;
+  animation: hard-glitch 0.15s infinite;
+  backdrop-filter: invert(1) hue-rotate(180deg);
+}
+
+/* --- ANIMATION LOOPS --- */
+
+@keyframes body-color-flash {
+  0%   { background-color: #ff0055; } 
+  25%  { background-color: #00ffcc; } 
+  50%  { background-color: #111111; } 
+  75%  { background-color: #ffffff; } 
+  100% { background-color: #3e55bd; }
+}
+
+@keyframes hard-glitch {
+  0% {
+    clip-path: inset(10% 0 80% 0);
+    transform: translate(-20px, 10px) scale(1.1);
+  }
+  20% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translate(20px, -10px) skewX(10deg);
+  }
+  40% {
+    clip-path: inset(40% 0 40% 0);
+    transform: translate(-5px, -20px) scaleY(1.2);
+  }
+  60% {
+    clip-path: inset(0% 0 90% 0);
+    transform: translate(15px, 15px) skewX(-10deg);
+  }
+  80% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translate(-15px, -5px) scale(0.9);
+  }
+  100% {
+    clip-path: inset(30% 0 50% 0);
+    transform: translate(0, 0);
+  }
+}

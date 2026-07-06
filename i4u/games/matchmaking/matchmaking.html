@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchmaking</title>
+    <link rel="stylesheet" href="MATCHMAKINGStyle.css">
+</head>
+
+<body>
+        <div id="page-1" class="page-container active-page" onclick="goToPage2()"></div>
+        <div id="page-2" class="page-container">
+    <div class="game-form">
+        <div class="input-group">
+            <input type="text" id="name1" placeholder="Your Name" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="name2" placeholder="Their Name" autocomplete="off">
+        </div>
+
+        <div id="result" style="display: none;"></div>
+    </div>
+
+<script src="MATCHMAKINGCode.js"></script>
+</body>
+</html>

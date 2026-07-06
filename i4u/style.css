@@ -1,0 +1,176 @@
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #3e55bd; 
+  overflow: hidden; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+.container {
+  position: relative; 
+  width: 100vw;
+  height: 56.25vw;     
+  max-height: 100vh;
+  max-width: 177.78vh; 
+  background-image: url('images/1_4BACKGROUND.png'); 
+  background-size: cover; 
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;    
+}
+
+/* --- INVISIBLE OVERLAY SECTION --- */
+.sidebar-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10; 
+  pointer-events: none; 
+}
+
+.invisible-link {
+  position: absolute; 
+  pointer-events: auto; 
+  background: rgba(0, 0, 0, 0); 
+  cursor: pointer;
+  display: block;
+  transition: transform 0.1s;
+  margin-right: 5%;
+}
+
+#link-top {
+  width: 10vw;   
+  height: 6vw;   
+  top: 29%;  
+  left: 4%; 
+}
+
+#link-mid {
+  width: 10vw;
+  height: 6vw;
+  top: 59%; 
+  left: 4%;
+  transform: translateY(-50%); 
+}
+
+#link-low {
+  width: 10vw;
+  height: 6vw;
+  bottom: 10%; 
+  left: 4%;
+}
+
+#link-exit {
+  width: 18%;
+  height: 16%;
+  bottom: 11%;  
+  right: -3%;  
+}
+
+a:hover {
+  transform: scale(1.05);
+}
+
+#link-mid:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+.invisible-link:active {
+  transform: scale(0.95);
+}
+
+/* --- VIDEO SECTION --- */
+.video-wrapper {
+  position: relative;
+  width: 56.25%; 
+  height: auto;
+  cursor: pointer;
+  z-index: 1; 
+  display: flex;
+  justify-content: center;
+  margin-top: 5%; 
+  margin-right: 50px;
+}
+
+video {
+  width: 100%; 
+  height: auto;
+  display: block;
+  outline: none; 
+  top: 30%;
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 48%;
+  transform: translate(-50%, -50%); 
+  background: none; 
+  border: none;
+  outline: none;
+  padding: 0;
+  cursor: pointer;
+  width: 160px;
+  height: 160px;
+  z-index: 20; 
+  pointer-events: auto; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- STANDALONE LOCK ICON OVERLAY --- */
+.lock-icon {
+  position: absolute;            
+  top: 60%;                     
+  left: 10%;                    
+  transform: translate(-50%, -50%); 
+  width: 100%;                
+  height: auto;
+  z-index: 100;                 
+  pointer-events: none;         
+  cursor: default;              
+}
+
+.video-wrapper.playing .play-button {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* --- BOTTOM BUTTONS --- */
+.button-group {
+  margin-top: -15px; 
+  width: 39.37%; 
+  max-width: 95%;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  position: relative; 
+  z-index: 5; 
+  margin-right: 50px;
+}
+
+.button-group a {
+  flex: 1; 
+  max-width: 250px;
+}
+
+.button-group a img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}

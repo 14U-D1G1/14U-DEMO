@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXIT?</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #3e55bd; 
+            display: flex;
+            justify-content: center;  
+            align-items: center;     
+            height: 100vh;           
+            width: 100vw;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* --- THE MASTER CANVAS --- */
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 56.25vw; 
+            max-height: 100vh;
+            max-width: 177.78vh;
+            
+            background-image: url('images/BACKGROUND.png'); 
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            display: flex;
+            flex-direction: column;  
+            justify-content: center;  
+            align-items: center; 
+        }
+        
+        /* --- DIALOGUE IMAGE --- */
+        .dialogue-box {
+            width: 50%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- BOTTOM BUTTONS SECTION --- */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: -10%;
+            gap: 2%; 
+            width: 100%;
+        }
+
+        .button-group img {
+            width: 100%;
+            display: block;
+        }
+
+        a {
+            display: inline-block;         
+            padding: 0; 
+            width: 17%; 
+            transition: transform 0.2s ease;
+        }
+        
+        a:hover {
+            transform: scale(1.05);
+        }
+
+        .gif-element {
+            width: 11.5%; 
+            height: auto;
+            margin-bottom: -8.5%; 
+            z-index: 2;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <img src="images/exit/Digi (Idle).gif" alt="Top Animation" class="gif-element">
+        <img src="images/exit/DIALOGUE-BOX.png" alt="EXIT?" class="dialogue-box">
+        
+        <div class="button-group">
+             <a href="page21.html">
+                <img src="images/exit/YES.png" alt="Yes">
+             </a>
+            <a href="index.html">
+                <img src="images/exit/NO.png" alt="No">
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

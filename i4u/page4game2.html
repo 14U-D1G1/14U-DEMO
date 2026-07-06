@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <div class="container">
+    <iframe src="games/office game/officekissinggame.html" title="Office Kissing Game" allowfullscreen></iframe>
+    <img src="images/4/GAME SCREEN (FINAL).png" class="game-frame-overlay" alt="Game Frame">
+
+     <div class="sidebar-links">
+      <a href="page4game1.html" class="game1" id="link-mid">
+        <img src="images/FOLDER1.png" alt="Game 1">
+      </a>
+
+      <a href="page4game3.html" class="game3" id="link-low">
+        <img src="images/FOLDER3.png" alt="Game 3">
+      </a>
+
+     <a href="page5.html" class="sidebar-arrow">
+      <img src="images/4/ARROW.png" alt="Next Page">
+      </a>
+    </div>
+
+<script>
+  function scaleGame() {
+    const iframe = document.querySelector('iframe');
+    const parentWidth = iframe.parentElement.clientWidth * 0.654; 
+    const nativeWidth = 1920;
+    
+    const scaleFactor = parentWidth / nativeWidth;
+    
+    iframe.style.width = '1920px';
+    iframe.style.height = '1080px';
+    
+    iframe.style.transform = `scale(${scaleFactor})`;
+    iframe.style.transformOrigin = 'top left';
+    
+    iframe.style.width = `${1920}px`;
+    iframe.style.height = `${1080}px`;
+    iframe.style.left = "5%"; // Tweaks the left position overriding the CSS
+    iframe.style.top = "20%";
+  }
+
+  window.addEventListener('resize', scaleGame);
+  window.addEventListener('DOMContentLoaded', scaleGame);
+</script>
+   
+</body>
+</html>

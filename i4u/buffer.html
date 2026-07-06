@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Prompt - Alert</title>
+    <style>
+        /* Base color definitions for uniform glow effects */
+        :root {
+            --term-green: #00ff00;
+            --term-pink: #ff33c2;
+            --bg-black: #0c0c0c;
+            --glow-green: 0 0 5px rgba(0, 255, 0, 0.7), 0 0 10px rgba(0, 255, 0, 0.4);
+            --glow-pink: 0 0 5px rgba(255, 51, 194, 0.8), 0 0 12px rgba(255, 51, 194, 0.5);
+        }
+
+        /* Reset and core terminal styling */
+        body {
+            background-color: var(--bg-black);
+            color: var(--term-green); 
+            font-family: Corsola, monospace;
+            letter-spacing: 1px;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden; 
+            position: relative;
+            text-shadow: var(--glow-green);
+            
+            /* ARRIVAL GLITCH: Retained original layout configuration precisely */
+            animation: intro-breakdown 1.2s steps(1) forwards, text-flicker 0.15s infinite 1.2s, subtle-glitch 4s infinite 1.2s;
+        }
+
+        /* ----------------------------------------------------------- */
+        /* Venetian Blinds / CRT Scanlines Overlay */
+        /* ----------------------------------------------------------- */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(
+                rgba(12, 12, 12, 0) 50%, 
+                rgba(0, 0, 0, 0.3) 50%
+            );
+            background-size: 100% 4px; 
+            z-index: 10;
+            pointer-events: none; 
+        }
+
+        /* Vignette shadowing effect on terminal edges */
+        body::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%);
+            z-index: 11;
+            pointer-events: none;
+        }
+
+        /* ----------------------------------------------------------- */
+        /* Interactive Noise Filter & Critical Glitch States */
+        /* ----------------------------------------------------------- */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-radial-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%),
+                        url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)"/%3E%3C/svg%3E');
+            mix-blend-mode: color-dodge;
+            z-index: 20;
+            pointer-events: none;
+            
+            /* Noise is active on arrival via this initial animation */
+            animation: static-noise 0.2s steps(2) 6 alternate; 
+            opacity: 0;
+        }
+
+        /* DEPARTURE CONFIGURATION: Softened overlay filter to run 2 cycles */
+        body.redirecting .noise-overlay {
+            opacity: 0.15; 
+            animation: static-noise 0.15s steps(2) 2 alternate forwards;
+        }
+
+        body.redirecting {
+            /* Restrained to run exactly 2 times subtly instead of infinitely flashing */
+            animation: terminal-breakdown 0.25s steps(1) 2 forwards !important;
+        }
+
+        /* Top metadata lines */
+        .terminal-header {
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        /* Rolling Warning Banner */
+        .rolling-container {
+            width: 73vh;
+            overflow: hidden;
+            white-space: nowrap;
+            background-color: rgba(255, 0, 194, 0.1);
+            border: 1px solid #ff12c4;
+            padding: 5px 0;
+            margin: 0 auto 20px auto; 
+            box-shadow: 0 0 10px rgba(255, 51, 194, 0.2);
+        }
+
+        .rolling-text {
+            display: inline-block;
+            font-weight: bold;
+            color: var(--term-pink);
+            font-size: 1.2rem;
+            text-shadow: var(--glow-pink);
+            animation: marquee 12s linear infinite, alert-flicker 0.2s infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        /* Centered Warning Box */
+        .warning-container {
+            margin: auto;
+            text-align: center;
+            max-width: 600px;
+            border: 2px solid #ff33aa; 
+            padding: 30px;
+            background-color: rgba(255, 0, 194, 0.03);
+            box-shadow: 0 0 20px rgba(255, 51, 170, 0.3);
+        }
+
+        .warning-title {
+            color: #ff15cc; 
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-top: 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: var(--glow-pink);
+            animation: alert-flicker 0.2s infinite;
+        }
+
+        .warning-body {
+            color: #cccccc;
+            margin: 20px 0;
+            line-height: 1.6;
+            text-shadow: 0 0 3px rgba(204, 204, 204, 0.4);
+        }
+
+        /* Action Link */
+        .terminal-link {
+            display: inline-block;
+            color: var(--term-green);
+            text-decoration: none;
+            border: 1px solid var(--term-green);
+            padding: 10px 20px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            text-shadow: var(--glow-green);
+            box-shadow: 0 0 8px rgba(0, 255, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .terminal-link:hover {
+            background-color: var(--term-green);
+            color: var(--bg-black);
+            box-shadow: 0 0 15px var(--term-green);
+            text-shadow: none; 
+        }
+
+        /* Blinking cursor effect */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2rem;
+            background-color: var(--term-green);
+            box-shadow: var(--glow-green);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* ----------------------------------------------------------- */
+        /* Keyframe Animations */
+        /* ----------------------------------------------------------- */
+        
+        /* Steady state micro-flicker */
+        @keyframes text-flicker {
+            0% { opacity: 0.99; }
+            50% { opacity: 1; }
+            100% { opacity: 0.98; }
+        }
+
+        @keyframes alert-flicker {
+            0% { opacity: 1; text-shadow: var(--glow-pink); }
+            50% { opacity: 0.93; text-shadow: 0 0 6px rgba(255, 51, 194, 0.7); }
+            100% { opacity: 0.97; text-shadow: var(--glow-pink); }
+        }
+
+        /* Subtle idle tracking instability */
+        @keyframes subtle-glitch {
+            0%, 94%, 98%, 100% { transform: translate(0, 0) skew(0deg); }
+            95% { transform: translate(1px, 0px); }
+            96% { transform: translate(-1px, 0.5px); }
+            97% { transform: translate(1px, -0.5px) skew(0.5deg); }
+        }
+        
+        /* Static overlay motion */
+        @keyframes static-noise {
+            0% { opacity: 0.05; transform: translate(0, 0); }
+            50% { opacity: 0.12; transform: translate(-0.5%, 0.5%); }
+            100% { opacity: 0.08; transform: translate(0.5%, -0.5%); }
+        }
+
+        /* RETAINED INITIAL GLITCH (Violent setup precisely saved) */
+        @keyframes intro-breakdown {
+            0% { transform: translate(5px, -5px) skew(-5deg); filter: invert(1) contrast(3); }
+            20% { transform: translate(-8px, 10px); clip-path: inset(20% 0 60% 0); }
+            40% { transform: translate(12px, -2px) skew(7deg); filter: hue-rotate(180deg) brightness(2); }
+            60% { transform: translate(-2px, 5px); clip-path: inset(70% 0 10% 0); }
+            80% { transform: translate(4px, -4px) skew(-2deg); filter: saturate(4); }
+            100% { transform: translate(0, 0) skew(0deg); filter: none; }
+        }
+
+        /* EDITED DEPARTURE GLITCH (Subtle tracking shift without strobe flashing) */
+        @keyframes terminal-breakdown {
+            0% { 
+                transform: translate(2px, -1px) skew(1deg); 
+                filter: brightness(1.1); 
+            }
+            25% { 
+                transform: translate(-2px, 1px); 
+                clip-path: inset(25% 0 65% 0); 
+            }
+            50% { 
+                transform: translate(1px, -2px) skew(-1deg); 
+                filter: contrast(1.1); 
+            }
+            75% { 
+                transform: translate(-1px, 2px); 
+                clip-path: inset(70% 0 15% 0); 
+            }
+            100% { 
+                transform: translate(0, 0) skew(0deg); 
+                filter: none; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay" id="noise"></div>
+
+    <div class="terminal-header">
+       143LOVEFACTORY [Version 04090709.D1G1]<br>
+        (c) 143LOVEFACTORY. All rights reserved.<br>
+        <br>
+        C:\Users\Administrator&gt; JANI.exe<br>
+        Evaluating system integrity...
+    </div>
+
+    <div style="margin: auto 0; width: 100%; position: relative; z-index: 5;">
+        
+        <div class="rolling-container">
+            <div class="rolling-text">
+                WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! WARNING! 
+            </div>
+        </div>
+
+        <div class="warning-container">
+            <div class="warning-title">[!] CRITICAL SECURITY ALERT [!]</div>
+            <div class="warning-body">
+                WARNING: Unauthorized external access to core databases was intercepted. Packet logs indicate potential credential exfiltration.
+            </div>
+            <div>
+                <a href="page9.html" id="proceedBtn" class="terminal-link">PROCEED?</a>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="terminal-footer">
+        ADMIN:JANI KHAN&gt; <span class="cursor"></span>
+    </div>
+
+    <script>
+        document.getElementById('proceedBtn').addEventListener('click', function(event) {
+            event.preventDefault(); 
+            const targetUrl = this.getAttribute('href');
+            document.body.classList.add('redirecting');
+            setTimeout(function() {
+                window.location.href = targetUrl;
+            }, 550); 
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000; 
+  overflow: hidden; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  position: relative; 
+  width: 100vw;
+  height: 56.25vw; 
+  max-height: 100vh;
+  max-width: 177.78vh; 
+  background-image: url('images/CRASHOUT Background.png'); 
+  background-size: contain; 
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: block; 
+}
+
+.video-wrapper {
+  position: relative;
+  width: 65%; 
+  margin-top: 3%;
+  margin-left: 7%;
+  display: inline-block;
+}
+
+video {
+  width: 60%; 
+  height: auto;
+  margin-top: 3%;
+  margin-left: 9%;
+  display: block;
+  outline: none; 
+}
+
+
+.pause-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: transparent; 
+  border: none;             
+  padding: 0;
+  cursor: pointer;
+  z-index: 10;
+  width: 15%;              
+  transition: opacity 0.3s ease;
+}
+
+.pause-icon {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.video-wrapper.playing .pause-button {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.button-group {
+  position: absolute;
+  height: auto;
+  display: flex;
+  left: 14%;         
+  top: 78%;         
+  z-index: 5;
+}
+
+.button-group img {
+  width: 80%;      
+  height: auto;     
+}
+
+.button-group a + a {
+  margin-left: -10%; 
+}

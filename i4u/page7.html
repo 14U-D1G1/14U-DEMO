@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player</title>
+    <link rel="stylesheet" href="style7.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="video-wrapper" id="wrapper">
+            <video id="myVideo">
+                <source src="videos/seq 4-3 full seq.webm" type="video/webm">
+            </video>
+            
+            <button class="play-button" id="playBtn">
+                <img src="images/Play button.PNG" alt="Play" class="play-icon">
+            </button>
+        </div>
+
+        <div class="button-group">
+            <a href="page8.html">
+                <img src="images/2/2_button 1.png" alt="Description 1">
+            </a>
+            <a href="page8.html">
+                <img src="images/2/2_button 2.png" alt="Description 2">
+            </a>
+        </div>
+          
+        <img src="images/Lock Icons (w bg).png" alt="Locked" class="lock-icon" id="lockIcon">
+
+    </div>
+
+    
+
+    <script>
+        const video = document.getElementById('myVideo');
+        const btn = document.getElementById('playBtn');
+        const wrapper = document.getElementById('wrapper');
+        const lock = document.getElementById('lockIcon');
+        const container = document.querySelector('.container');
+
+        let glitchTimerStarted = false;
+        
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            video.play();
+        });
+
+        lock.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+        });
+        
+        video.addEventListener('click', () => {
+            if (video.ended) return;
+
+            if (video.paused) { 
+                video.play(); 
+            }
+        });
+
+        video.addEventListener('play', () => {
+            wrapper.classList.add('playing');
+
+            if (!glitchTimerStarted) {
+                glitchTimerStarted = true; 
+                
+                setTimeout(() => {
+                    if (container) {
+                        container.classList.add('glitch-effect');
+                    }
+                    if (lock) {
+                        lock.style.display = 'none'; 
+                    }
+                }, 17000); 
+            }
+        });
+
+        video.addEventListener('pause', () => {
+            if (!video.ended) {
+                wrapper.classList.remove('playing');
+            }
+        });
+        
+        video.addEventListener('ended', () => {
+            wrapper.classList.add('playing'); 
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Kissing Game</title>
+    <link rel="stylesheet" href="OKGStyle.css">
+    <script src="OKGCode.js" defer></script>
+</head>
+
+<body>
+
+    
+    <div id="screen-instructions">
+        <div class="instruction-wrapper">
+            <img src="images/Instructions.png" alt="How to Play" id="instructions-img">
+
+                <button id="start-btn" onclick="changeScreen('screen-game'); initGame();">
+                    <img src="images/ARROW.png" alt="Start Game">
+                </button>
+        </div>
+    </div>
+
+    <div id="screen-game" class="screen hidden">
+    
+        <div id="office-stage">
+            
+            <div id="digi-area">
+                <img id="digi-img" src="images/Digi talking.GIF" alt="Boss Digi Idle">
+            </div>
+
+            <div id="couple-area">
+                <img id="couple-img" src="images/Not kissing.gif" alt="Employees Working">
+            </div>
+
+         <div id="meter-area">
+                 <img id="meter-gif" src="images/Progress bar.GIF" >
+            </div> 
+    </div>
+    </div>
+
+    <div id="screen-win" class="screen hidden">
+        <img src="images/WIN.png" alt="You Win!" id="win-img">
+        <button class="restart-btn" onclick="changeScreen('screen-instructions')">Play Again</button>
+    </div>
+
+    <div id="screen-lose" class="screen hidden">
+        <img src="images/LOSE.PNG" alt="Game Over!" id="lose-img">
+        <button class="restart-btn" onclick="changeScreen('screen-instructions')">Try Again</button>
+    </div>
+
+
+</body>
+</html>

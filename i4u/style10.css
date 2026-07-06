@@ -1,0 +1,72 @@
+body {
+  background-image: url('images/15/BG.PNG');
+  background-size: contain;   
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: #4f36db;  
+  height: 100vh; /* Set to exact height */
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; 
+}
+
+.container {
+  position: relative; 
+  display: block;
+  aspect-ratio: 16 / 9; 
+  width: 90vw; 
+  max-width: calc(90vh * (16 / 9)); 
+  max-height: 90vh; 
+  justify-content: center;
+  display: flex;
+}
+
+.Diary {
+  display: block;
+  width: 90%; 
+  height: 90%;
+  object-fit: fill;
+  cursor: pointer;
+  margin-top: 5%;
+}
+
+.invisible-link {
+  position: absolute; 
+  cursor: pointer;
+  display: block;
+  transition: transform 0.1s;
+}
+
+#link-top {
+  width: 10%;
+  height: 18%;
+  top: 26%;    
+  left: 3%; 
+  border-radius: 50%;
+}
+
+#link-mid {
+  width: 10%;
+  height: 18%;
+  top: 47.5%; 
+  left: 3%;
+  border-radius: 50%; 
+}
+
+#link-low {
+  width: 10%;
+  height: 18%;
+  bottom: 10%; 
+  left: 3%;
+  border-radius: 50%;
+}
+
+#link-exit {
+  width: 4%;
+  height: 6%;
+  top: -5%;  
+  right: -4.2%;  
+}

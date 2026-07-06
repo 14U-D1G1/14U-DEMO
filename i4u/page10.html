@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style6.css">
+    <style>
+        /* --- Glitch Effect Styles --- */
+        .page-glitch {
+            animation: global-glitch 0.4s ease-in-out;
+            position: relative;
+        }
+
+        @keyframes global-glitch {
+            0% {
+                transform: translate(0);
+                filter: hue-rotate(0deg) skewX(0deg);
+            }
+            10% {
+                transform: translate(-5px, 2px);
+                filter: hue-rotate(90deg) skewX(-5deg);
+                opacity: 0.9;
+            }
+            20% {
+                transform: translate(5px, -2px);
+                filter: hue-rotate(180deg) skewX(5deg);
+            }
+            30% {
+                transform: translate(-2px, -3px);
+                filter: contrast(1.5);
+            }
+            40% {
+                transform: translate(3px, 3px);
+                filter: none;
+            }
+            50% {
+                transform: translate(-1px, 1px);
+                filter: invert(0.1);
+            }
+            60% {
+                transform: translate(0);
+                filter: none;
+            }
+            100% {
+                transform: translate(0);
+                filter: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+  <div class="container page-glitch" id="mainContainer">
+    
+    <div class="video-wrapper" id="wrapper">
+    <video id="myVideo" style="cursor: pointer;">
+        <source src="videos/8.webm" type="video/webm">
+    </video>
+
+    <video id="sideVideo" style="cursor: pointer;">
+        <source src="videos/8-side.webm" type="video/webm">
+    </video>
+
+    <button class="pause-button" id="pauseBtn">
+        <img src="images/GLITCHEDPAUSEBUTTON.PNG" alt="Pause" class="pause-icon">
+    </button>
+    </div>
+
+     <div class="button-group">
+        <a href="page10.html">
+            <img src="images/14/Pink Choice GLITCH.png" >
+        </a>
+        <a href="page11.html">
+            <img src="images/14/Yellow Choice GLITCH.png">
+        </a>
+    </div>
+  </div> 
+
+  <script>
+        const video = document.getElementById('myVideo');
+        const sideVideo = document.getElementById('sideVideo');
+        const btn = document.getElementById('pauseBtn'); 
+        const wrapper = document.getElementById('wrapper');
+        const mainContainer = document.getElementById('mainContainer');
+
+       
+        function togglePlayState() {
+            if (video.paused) {
+                video.play();
+                sideVideo.play();
+            } else {
+                video.pause();
+                sideVideo.pause();
+            }
+        }
+
+      
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                mainContainer.classList.remove('page-glitch');
+            }, 400); 
+        });
+        
+        
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            togglePlayState();
+        });
+        
+        
+        video.addEventListener('click', togglePlayState);
+        sideVideo.addEventListener('click', togglePlayState);
+
+        
+        video.addEventListener('play', () => {
+            wrapper.classList.add('playing');
+        });
+
+        video.addEventListener('pause', () => {
+            wrapper.classList.remove('playing');
+        });
+        
+        video.addEventListener('ended', () => {
+            wrapper.classList.remove('playing');
+            sideVideo.pause(); 
+        });
+    </script>
+</body>
+</html>

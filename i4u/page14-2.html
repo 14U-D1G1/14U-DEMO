@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>...</title>
+    <link rel="stylesheet" href="style9.css">
+</head>
+<body>
+
+    <video id="myVideo">
+        <source src="videos/13.webm" type="video/webm">
+    </video>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        video.style.cursor = 'pointer';
+
+
+        function playAndLockVideo() {
+            video.play();
+           
+            video.style.cursor = 'default';
+            video.style.pointerEvents = 'none'; 
+            video.removeEventListener('click', playAndLockVideo);
+        }
+
+        video.addEventListener('click', playAndLockVideo);
+
+      
+        video.addEventListener('ended', () => {
+            video.style.cursor = 'pointer';     
+            video.style.pointerEvents = 'auto';    
+            video.addEventListener('click', () => {
+                window.location.href = "page15.html";
+            });
+        });
+    </script>
+
+</body>
+</html>

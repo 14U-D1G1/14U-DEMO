@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style8.css">
+</head>
+<body>
+  <div class="container">
+    <video id="myVideo">
+        <source src="videos/11.webm" type="video/webm">
+    </video>
+
+     <div class="button-group">
+            <a href="page13.html">
+                <img src="images/14/Pink Choice GLITCH.png" >
+            </a>
+            <a href="page14.html">
+                <img src="images/14/Yellow Choice GLITCH.png">
+            </a>
+        </div>
+  </div> 
+
+  <script>
+    const video = document.getElementById('myVideo');
+    
+    
+    video.style.cursor = 'pointer';
+
+
+    function playVideoOnce() {
+        video.play();
+        
+
+        video.style.cursor = 'default'; 
+        
+        video.removeEventListener('click', playVideoOnce);
+    }
+
+    video.addEventListener('click', playVideoOnce);
+    video.addEventListener('ended', () => {
+        window.location.href = "page14.html";
+    });
+  </script>
+</body>
+</html>

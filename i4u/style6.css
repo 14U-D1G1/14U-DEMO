@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000; 
+  overflow: hidden; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  position: relative; 
+  width: 100vw;
+  height: 56.25vw; 
+  max-height: 100vh;
+  max-width: 177.78vh; 
+  background-image: url('images/CRASHOUT Background.png'); 
+  background-size: contain; 
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: block; 
+}
+
+.video-wrapper {
+  position: relative;
+  width: 80%; /* Increased width slightly to fit both videos side-by-side cleanly */
+  margin-top: 3%;
+  margin-left: 7%;
+  display: flex; /* Switched to flex layout to place them side by side */
+  justify-content: space-between;
+  align-items: center;
+}
+
+video {
+  height: auto;
+  display: block;
+  outline: none; 
+}
+
+
+#myVideo {
+  width: 75%; 
+  margin-left: 4%;
+}
+
+#sideVideo {
+  width: 30%; 
+  margin-top: 5%; 
+  margin-left:8%;
+}
+
+.pause-button {
+  position: absolute;
+  top: 50%;
+  left: 42%;
+  transform: translate(-50%, -50%);
+  background: transparent; 
+  border: none;             
+  padding: 0;
+  cursor: pointer;
+  z-index: 10;
+  width: 15%;               
+  transition: opacity 0.3s ease;
+}
+
+.pause-icon {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.video-wrapper.playing .pause-button {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.button-group {
+  position: absolute;
+  left: 14%;         
+  top: 80%;         
+  width: 55%;         
+  display: flex;
+  align-items: center;
+  z-index: 5;
+}
+
+.button-group img {
+  width: 90%;       
+  height: auto;     
+  display: block;
+}
+
